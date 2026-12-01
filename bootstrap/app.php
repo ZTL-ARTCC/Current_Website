@@ -48,8 +48,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'event_visibility' => \App\Http\Middleware\EventViewPolicy::class,
             'no_back' => \App\Http\Middleware\PreventBackHistory::class,
         ]);
-    })->withSchedule(function(Schedule $schedule) {
-        require base_path('routes/console.php');
     })->withExceptions(function (Exceptions $exception) {
         //
     })->create();
