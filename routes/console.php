@@ -5,7 +5,7 @@ use App\Enums\Queues;
 use Illuminate\Support\Facades\Schedule;
 use Spatie\ScheduleMonitor\Models\MonitoredScheduledTaskLogItem;
 
-Schedule::command('SoloCerts:UpdateSoloCerts')->dailyAt('05:01');
+Schedule::command('SoloCerts:UpdateSoloCerts')->dailyAt('05:01')->monitorName('VATUSA Solo Cert Sync');
 Schedule::command('model:prune', ['--model' => MonitoredScheduledTaskLogItem::class])->dailyAt('05:17')->monitorName('Prune Task Monitor Database');
 Schedule::command('Events:GenerateStatReports')->dailyAt('05:42')->monitorName('Event Stat Reports');
 Schedule::command('RosterUpdate:UpdateRoster')->hourlyAt(7)->monitorName('Roster Update');
