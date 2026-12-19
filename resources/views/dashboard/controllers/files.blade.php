@@ -16,9 +16,11 @@ Files
         </span>
         <br><br>
     @endif
-    <div class="mb-4">
-        <a href="/dashboard/controllers/readinitial" class="btn btn-warning w-100">Read & Initial Notices</a>
-    </div>
+    @toggle($FeatureToggles::READ_INITIAL)
+        <div class="mb-4">
+            <a href="/dashboard/controllers/readinitial" class="btn btn-warning w-100">Read & Initial Notices</a>
+        </div>
+    @endtoggle
     @php
         $fileCategories = array('vATIS', 'SOP', 'LOA', 'Training', 'Staff', 'Marketing');
         $restricted = array('Staff'=>'staff', 'Training'=>'train', 'Marketing'=>'contributor');

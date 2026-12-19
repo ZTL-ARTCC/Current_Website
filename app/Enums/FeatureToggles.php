@@ -11,4 +11,5 @@ enum FeatureToggles: string {
     case LOCAL_HERO = 'local-hero';
     case AUTO_SUPPORT_EVENTS = 'auto_support_events';
     case IMPERSONATION = 'impersonation';
+    case READ_INITIAL = 'readinitial';
 }

@@ -125,7 +125,7 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::post('/create', [AtcBookingController::class, 'createBooking'])->name('createBooking');
         });
         Route::get('/live', [ControllerDash::class, 'showLiveEventInfo']);
-        Route::prefix('readinitial')->group(function () {
+        Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
             Route::get('/', [ReadInitialController::class, 'index'])->name('readInitial');
         });
     });
