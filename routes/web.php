@@ -8,6 +8,7 @@ use App\Http\Controllers\FrontController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\MerchStore;
 use App\Http\Controllers\PilotPassportController;
+use App\Http\Controllers\ReadInitialController;
 use App\Http\Controllers\RealopsController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\TrainingDash;
@@ -124,6 +125,9 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::post('/create', [AtcBookingController::class, 'createBooking'])->name('createBooking');
         });
         Route::get('/live', [ControllerDash::class, 'showLiveEventInfo']);
+        Route::prefix('readinitial')->group(function () {
+            Route::get('/', [ReadInitialController::class, 'index'])->name('readInitial');
+        });
     });
 
     Route::prefix('opt')->group(function () {
@@ -346,6 +350,10 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
         Route::prefix('impersonation')->middleware('toggle:impersonation')->group(function () {
             Route::post('/', [ImpersonationController::class, 'start'])->middleware('role:wm|awm')->name('startImpersonation');
             Route::get('/stop', [ImpersonationController::class, 'stop'])->name('stopImpersonation');
+        });
+
+        Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
+            Route::get('/', [ReadInitialController::class, 'adminIndex'])->name('readInitialAdminIndex');
         });
     });
 });
