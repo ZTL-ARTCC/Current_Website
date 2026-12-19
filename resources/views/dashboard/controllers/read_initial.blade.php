@@ -7,6 +7,5 @@ Read & Initial
 @section('content')
 @include('inc.header', ['title' => 'Read & Initial'])
 
-<div class="container">
-</div>
+<livewire:controller-read-initial>
 @endsection
