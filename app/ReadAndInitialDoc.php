@@ -6,6 +6,7 @@ use Auth;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Query\JoinClause;
 
 class ReadAndInitialDoc extends Model {
@@ -40,6 +41,10 @@ class ReadAndInitialDoc extends Model {
             })->where('controller_id', null)->count();
     }
 
+    public function associatedFile(): HasOne {
+        return $this->hasOne(File::class, 'id', 'file_id');
+    }
+
     public function initials(): HasMany {
         return $this->hasMany(ReadAndInitialInitial::class, 'read_and_initial_doc_id');
     }
@@ -49,10 +54,6 @@ class ReadAndInitialDoc extends Model {
             'read_and_initial_doc_id' => $this->id,
             'controller_id' => Auth::id()
         ])->exists();
-    }
-
-    public function getAssociatedFileAttribute() {
-        return File::find($this->file_id);
     }
 
     public function getFormattedDateAttribute() {

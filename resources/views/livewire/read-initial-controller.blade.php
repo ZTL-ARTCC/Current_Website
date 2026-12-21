@@ -15,7 +15,7 @@
                 @foreach($active_docs_needs_attention as $doc)
                     <tr>
                         <td data-bs-toggle="modal" data-bs-target="#initial-{{ $doc->id }}" class="table-clickable"><i class="fa-solid fa-signature"></i> {{ $doc->title }}</td>
-                        <td>{{ is_null($doc->associated_file) ? 'N/A' : $doc->associated_file->name }}</td>
+                        <td>{{ is_null($doc->associatedFile) ? 'N/A' : $doc->associatedFile->name }}</td>
                         <td>{{ $doc->formatted_date }}</td>
                     </tr>
                 @endforeach
@@ -36,7 +36,7 @@
             @foreach($active_docs_done as $doc)
                 <tr>
                     <td data-bs-toggle="modal" data-bs-target="#view-{{ $doc->id }}" class="table-clickable"><i class="fa-solid fa-eye"></i> {{ $doc->title }}</td>
-                    <td>{{ is_null($doc->associated_file) ? 'N/A' : $doc->associated_file->name }}</td>
+                    <td>{{ is_null($doc->associatedFile) ? 'N/A' : $doc->associatedFile->name }}</td>
                     <td>{{ $doc->formatted_date }}</td>
                 </tr>
             @endforeach
@@ -50,10 +50,10 @@
                     <div class="modal-header">
                         <div class="modal-title">
                             <h5>{{ $doc->title }}</h5>
-                            @if(is_null($doc->associated_file))
+                            @if(is_null($doc->associatedFile))
                                 <i><small>{{ $doc->formatted_date }}</small></i>
                             @else
-                                <i><small>{{ $doc->formatted_date }} - {{ $doc->associated_file->name }}</small></i>
+                                <i><small>{{ $doc->formatted_date }} - {{ $doc->associatedFile->name }}</small></i>
                             @endif
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -79,10 +79,10 @@
                     <div class="modal-header">
                         <div class="modal-title">
                             <h5>{{ $doc->title }}</h5>
-                            @if(is_null($doc->associated_file))
+                            @if(is_null($doc->associatedFile))
                                 <i><small>{{ $doc->formatted_date }}</small></i>
                             @else
-                                <i><small>{{ $doc->formatted_date }} - {{ $doc->associated_file->name }}</small></i>
+                                <i><small>{{ $doc->formatted_date }} - {{ $doc->associatedFile->name }}</small></i>
                             @endif
                         </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

@@ -28,7 +28,7 @@ Read & Initial Admin
                         <p class="m-0">{{ $doc->title }}</p>
                         <p class="m-0"><small><i>{{ $doc->group_name }}</i></small></p>
                     </td>
-                    <td>{{ is_null($doc->associated_file) ? 'N/A' : $doc->associated_file->name }}</td>
+                    <td>{{ is_null($doc->associatedFile) ? 'N/A' : $doc->associatedFile->name }}</td>
                     <td>{{ $doc->published_by_name }}</td>
                     <td>{{ $doc->formatted_date }}</td>
                     <td>{{ ($doc->is_shown ? 'Shown, ' : 'Hidden, ') . ($doc->is_active ? 'Active' : 'Inactive') }}</td>
