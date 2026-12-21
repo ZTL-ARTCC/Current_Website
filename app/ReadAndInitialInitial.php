@@ -13,6 +13,6 @@ class ReadAndInitialInitial extends Model {
     }
 
     public function getFormattedInitialedDateAttribute() {
-        return $this->created_at->format('F j, Y H:m:s');
+        return $this->created_at->format('F j, Y H:i:s') . 'Z';
     }
 }
