@@ -224,6 +224,11 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::get('/disp-order', [AdminDash::class, 'updateFileDispOrder']);
             Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
                 Route::get('/', [ReadInitialController::class, 'adminIndex'])->name('readInitialAdminIndex');
+                Route::get('/initials/{id}', [ReadInitialController::class, 'viewInitials'])->name('readInitialAdminViewInitials');
+                Route::get('/activate/{id}', [ReadInitialController::class, 'activate'])->name('readInitialAdminActivate');
+                Route::get('/deactivate/{id}', [ReadInitialController::class, 'deactivate'])->name('readInitialAdminDeactivate');
+                Route::get('/show/{id}', [ReadInitialController::class, 'show'])->name('readInitialAdminShow');
+                Route::get('/hide/{id}', [ReadInitialController::class, 'hide'])->name('readInitialAdminHide');
             });
         });
         Route::prefix('airports')->middleware('permission:staff')->group(function () {

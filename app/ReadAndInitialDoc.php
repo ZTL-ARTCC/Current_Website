@@ -5,6 +5,7 @@ namespace App;
 use Auth;
 use DB;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\JoinClause;
 
 class ReadAndInitialDoc extends Model {
@@ -39,6 +40,10 @@ class ReadAndInitialDoc extends Model {
             })->where('controller_id', null)->count();
     }
 
+    public function initials(): HasMany {
+        return $this->hasMany(ReadAndInitialInitial::class, 'read_and_initial_doc_id');
+    }
+
     public function getIsInitialedAttribute() {
         return ReadAndInitialInitial::where([
             'read_and_initial_doc_id' => $this->id,
@@ -52,6 +57,30 @@ class ReadAndInitialDoc extends Model {
 
     public function getFormattedDateAttribute() {
         return $this->created_at->format('F j, Y');
+    }
+
+    public function getPublishedByNameAttribute() {
+        $staff = User::find($this->staff_id);
+        
+        if (is_null($staff)) {
+            return $this->staff_id;
+        }
+
+        return $staff->full_name;
+    }
+
+    public function getGroupNameAttribute() {
+        if ($this->group == $this::$Group['ALL_USERS']) {
+            return 'All Users';
+        }
+
+        if ($this->group == $this::$Group['TRAINING_STAFF']) {
+            return 'Training Staff';
+        }
+
+        if ($this->group == $this::$Group['INSTRUCTORS_ONLY']) {
+            return 'Instructors';
+        }
     }
 
     public function show() {
