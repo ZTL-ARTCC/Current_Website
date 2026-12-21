@@ -18,7 +18,12 @@ Files
     @endif
     @toggle($FeatureToggles::READ_INITIAL)
         <div class="mb-4">
-            <a href="/dashboard/controllers/readinitial" class="btn btn-warning w-100">Read & Initial Notices</a>
+            <a href="/dashboard/controllers/files/readinitial" class="btn btn-warning w-100">
+                <p class="m-0">Read & Initial Notices</p>
+                @if($read_and_initial_todo > 0)
+                    <p class="badge text-bg-danger m-0">{{ $read_and_initial_todo }} New Notices Ready for Compliance</p>
+                @endif
+            </a>
         </div>
     @endtoggle
     @php

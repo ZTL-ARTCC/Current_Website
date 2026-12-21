@@ -24,6 +24,7 @@ use App\Opt;
 use App\Overflight;
 use App\PositionPreset;
 use App\Pyrite;
+use App\ReadAndInitialDoc;
 use App\Scenery;
 use App\TrainerFeedback;
 use App\TrainingTicket;
@@ -117,6 +118,8 @@ class ControllerDash extends Controller {
         $live_event = LiveEvent::getAnnouncement();
         $live_event_title = ($live_event->publish) ? $live_event->event_title : 'Live Event';
 
+        $readinitial_count = ReadAndInitialDoc::getControllerActionNeededCount();
+
         return view('dashboard.dashboard')->with('calendar', $calendar)->with('news', $news)->with('announcement', $announcement)
                                           ->with('winner', $winner_bronze)->with('pwinner', $prev_winner_bronze)->with('month_words', $last_month->format('F'))->with('pmonth_words', $prev_month->format('F'))
                                           ->with('controllers', $controllers)
@@ -126,7 +129,8 @@ class ControllerDash extends Controller {
                                           ->with('month_challenge_description', $month_challenge_description)->with('pmonth_challenge_description', $pmonth_challenge_description)
                                           ->with('training_metrics', $training_metrics)->with('top_trainers', $top_trainers)
                                           ->with('flights', $flights)->with('stats', $stats)->with('home', $home)
-                                          ->with('liveEventTitle', $live_event_title);
+                                          ->with('liveEventTitle', $live_event_title)
+                                          ->with('readinitial_count', $readinitial_count);
     }
 
     public function showProfile($year = null, $month = null) {
@@ -258,8 +262,10 @@ class ControllerDash extends Controller {
             $file->timestamps = false;
             $file->save();
         }
+
+        $read_initial_todo = ReadAndInitialDoc::getControllerActionNeededCount();
         
-        return view('dashboard.controllers.files')->with('vatis', $vatis)->with('sop', $sop)->with('loa', $loa)->with('staff', $staff)->with('training', $training)->with('marketing', $marketing);
+        return view('dashboard.controllers.files')->with('vatis', $vatis)->with('sop', $sop)->with('loa', $loa)->with('staff', $staff)->with('training', $training)->with('marketing', $marketing)->with('read_and_initial_todo', $read_initial_todo);
     }
 
     public function showSuggestions() {
