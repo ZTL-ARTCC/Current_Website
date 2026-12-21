@@ -2,7 +2,10 @@
 
 namespace App;
 
+use Auth;
+use DB;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\JoinClause;
 
 class ReadAndInitialDoc extends Model {
     protected $table = 'read_and_initial_docs';
@@ -12,6 +15,44 @@ class ReadAndInitialDoc extends Model {
         'TRAINING_STAFF' => 'training_staff',
         'INSTRUCTORS_ONLY' => 'instructors'
     ];
+
+    public static function getControllerGroups(User $controller): array {
+        $groups = [ReadAndInitialDoc::$Group['ALL_USERS']];
+
+        if ($controller->hasRole('ins')) {
+            array_push($groups, ReadAndInitialDoc::$Group['INSTRUCTORS_ONLY']);
+            array_push($groups, ReadAndInitialDoc::$Group['TRAINING_STAFF']);
+        }
+
+        if ($controller->hasRole('mtr')) {
+            array_push($groups, ReadAndInitialDoc::$Group['TRAINING_STAFF']);
+        }
+
+        return $groups;
+    }
+
+    public static function getControllerActionNeededCount(): int {
+        return DB::table('read_and_initial_docs')
+            ->leftJoin('read_and_initial_initials', function (JoinClause $join) {
+                $join->on('read_and_initial_docs.id', '=', 'read_and_initial_initials.read_and_initial_doc_id')
+                    ->where('read_and_initial_initials.controller_id', '=', Auth::id());
+            })->where('controller_id', null)->count();
+    }
+
+    public function getIsInitialedAttribute() {
+        return ReadAndInitialInitial::where([
+            'read_and_initial_doc_id' => $this->id,
+            'controller_id' => Auth::id()
+        ])->exists();
+    }
+
+    public function getAssociatedFileAttribute() {
+        return File::find($this->file_id);
+    }
+
+    public function getFormattedDateAttribute() {
+        return $this->created_at->format('F j, Y');
+    }
 
     public function show() {
         $this->is_shown = true;

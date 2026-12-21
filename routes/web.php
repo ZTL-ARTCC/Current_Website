@@ -88,7 +88,12 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
     Route::prefix('controllers')->group(function () {
         Route::get('/calendar/view/{id}', [ControllerDash::class, 'showCalendarEvent']);
         Route::get('/roster', [ControllerDash::class, 'showRoster']);
-        Route::get('/files', [ControllerDash::class, 'showFiles']);
+        Route::prefix('files')->group(function () {
+            Route::get('', [ControllerDash::class, 'showFiles']);
+            Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
+                Route::get('/', [ReadInitialController::class, 'index'])->name('readInitial');
+            });
+        });
         Route::get('/suggestions', [ControllerDash::class, 'showSuggestions']);
         Route::get('/atcast', [ControllerDash::class, 'showatcast']);
         Route::get('/stats/{year?}/{month?}', [ControllerDash::class, 'showStats']);
@@ -125,9 +130,6 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::post('/create', [AtcBookingController::class, 'createBooking'])->name('createBooking');
         });
         Route::get('/live', [ControllerDash::class, 'showLiveEventInfo']);
-        Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
-            Route::get('/', [ReadInitialController::class, 'index'])->name('readInitial');
-        });
     });
 
     Route::prefix('opt')->group(function () {
@@ -220,6 +222,9 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::post('/edit/{id}', [AdminDash::class, 'saveFile'])->name('saveFile');
             Route::get('/delete/{id}', [AdminDash::class, 'deleteFile']);
             Route::get('/disp-order', [AdminDash::class, 'updateFileDispOrder']);
+            Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
+                Route::get('/', [ReadInitialController::class, 'adminIndex'])->name('readInitialAdminIndex');
+            });
         });
         Route::prefix('airports')->middleware('permission:staff')->group(function () {
             Route::get('/', [AdminDash::class, 'showAirports']);
@@ -350,10 +355,6 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
         Route::prefix('impersonation')->middleware('toggle:impersonation')->group(function () {
             Route::post('/', [ImpersonationController::class, 'start'])->middleware('role:wm|awm')->name('startImpersonation');
             Route::get('/stop', [ImpersonationController::class, 'stop'])->name('stopImpersonation');
-        });
-
-        Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
-            Route::get('/', [ReadInitialController::class, 'adminIndex'])->name('readInitialAdminIndex');
         });
     });
 });
