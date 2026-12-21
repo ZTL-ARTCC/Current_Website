@@ -4,6 +4,8 @@
 Read & Initial
 @endsection
 
+@vite('resources/assets/sass/readinitial.scss')
+
 @section('content')
 @include('inc.header', ['title' => 'Read & Initial'])
 

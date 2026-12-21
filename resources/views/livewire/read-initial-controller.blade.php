@@ -14,7 +14,7 @@
             <tbody>
                 @foreach($active_docs_needs_attention as $doc)
                     <tr>
-                        <td data-bs-toggle="modal" data-bs-target="#initial-{{ $doc->id }}"><i class="fa-solid fa-signature"></i> {{ $doc->title }}</td>
+                        <td data-bs-toggle="modal" data-bs-target="#initial-{{ $doc->id }}" class="table-clickable"><i class="fa-solid fa-signature"></i> {{ $doc->title }}</td>
                         <td>{{ is_null($doc->associated_file) ? 'N/A' : $doc->associated_file->name }}</td>
                         <td>{{ $doc->formatted_date }}</td>
                     </tr>
@@ -35,7 +35,7 @@
         <tbody>
             @foreach($active_docs_done as $doc)
                 <tr>
-                    <td data-bs-toggle="modal" data-bs-target="#view-{{ $doc->id }}"><i class="fa-solid fa-eye"></i> {{ $doc->title }}</td>
+                    <td data-bs-toggle="modal" data-bs-target="#view-{{ $doc->id }}" class="table-clickable"><i class="fa-solid fa-eye"></i> {{ $doc->title }}</td>
                     <td>{{ is_null($doc->associated_file) ? 'N/A' : $doc->associated_file->name }}</td>
                     <td>{{ $doc->formatted_date }}</td>
                 </tr>
