@@ -40,12 +40,11 @@ class ControllerReadInitial extends Component {
         $this->active_docs_needs_attention = [];
         $all_docs = ReadAndInitialDoc::whereIn('group', $this->groups)
                                               ->where('is_shown', true)
-                                              ->where('is_active', true)
                                               ->orderBy('created_at', 'DESC')
                                               ->get();
 
         foreach ($all_docs as $doc) {
-            if ($doc->is_initialed) {
+            if (! $doc->is_active || $doc->is_initialed) {
                 $this->active_docs_done[$doc->id] = $doc;
             } else {
                 $this->active_docs_needs_attention[$doc->id] = $doc;
