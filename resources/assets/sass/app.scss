@@ -31,6 +31,11 @@ body {
   margin: 0;
 }
 
+:root:not([data-bs-theme="dark"]),
+[data-bs-theme="light"] {
+  color-scheme: light;
+}
+
 .full-height {
   height: 100vh;
 }
