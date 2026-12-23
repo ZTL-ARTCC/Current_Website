@@ -12,6 +12,13 @@ Dashboard
 @include('inc.header', ['title' => 'Controller Dashboard'])
 
 <div class="container-fluid">
+    @toggle($FeatureToggles::READ_INITIAL)
+        @if($readinitial_count > 0)
+            <a href="/dashboard/controllers/files/readinitial" class="btn btn-danger w-100 mb-3">
+                <h5 class="m-2">You have {{ $readinitial_count }} notices ready for compliance. Click here to navigate to the Read & Initial page to read and comply with your new notices.</h5>
+            </a>
+        @endif
+    @endtoggle
     @if($announcement->body != null)
         <div class="alert alert-success">
             {!! $announcement->body !!}

@@ -8,6 +8,7 @@ use App\Http\Controllers\FrontController;
 use App\Http\Controllers\ImpersonationController;
 use App\Http\Controllers\MerchStore;
 use App\Http\Controllers\PilotPassportController;
+use App\Http\Controllers\ReadInitialController;
 use App\Http\Controllers\RealopsController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\TrainingDash;
@@ -87,7 +88,12 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
     Route::prefix('controllers')->group(function () {
         Route::get('/calendar/view/{id}', [ControllerDash::class, 'showCalendarEvent']);
         Route::get('/roster', [ControllerDash::class, 'showRoster']);
-        Route::get('/files', [ControllerDash::class, 'showFiles']);
+        Route::prefix('files')->group(function () {
+            Route::get('', [ControllerDash::class, 'showFiles']);
+            Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
+                Route::get('/', [ReadInitialController::class, 'index'])->name('readInitial');
+            });
+        });
         Route::get('/suggestions', [ControllerDash::class, 'showSuggestions']);
         Route::get('/atcast', [ControllerDash::class, 'showatcast']);
         Route::get('/stats/{year?}/{month?}', [ControllerDash::class, 'showStats']);
@@ -216,6 +222,19 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
             Route::post('/edit/{id}', [AdminDash::class, 'saveFile'])->name('saveFile');
             Route::get('/delete/{id}', [AdminDash::class, 'deleteFile']);
             Route::get('/disp-order', [AdminDash::class, 'updateFileDispOrder']);
+            Route::prefix('readinitial')->middleware('toggle:readinitial')->group(function () {
+                Route::get('/', [ReadInitialController::class, 'adminIndex'])->name('readInitialAdminIndex');
+                Route::get('/initials/{id}', [ReadInitialController::class, 'viewInitials'])->name('readInitialAdminViewInitials');
+                Route::get('/activate/{id}', [ReadInitialController::class, 'activate'])->name('readInitialAdminActivate');
+                Route::get('/deactivate/{id}', [ReadInitialController::class, 'deactivate'])->name('readInitialAdminDeactivate');
+                Route::get('/show/{id}', [ReadInitialController::class, 'show'])->name('readInitialAdminShow');
+                Route::get('/hide/{id}', [ReadInitialController::class, 'hide'])->name('readInitialAdminHide');
+                Route::get('/create', [ReadInitialController::class, 'viewCreate'])->name('readInitialAdminViewCreate');
+                Route::post('/create', [ReadInitialController::class, 'saveCreate'])->name('readInitialAdminCreate');
+                Route::get('/edit/{id}', [ReadInitialController::class, 'viewEdit'])->name('readInitialAdminViewEdit');
+                Route::post('/edit/{id}', [ReadInitialController::class, 'saveEdit'])->name('readInitialAdminEdit');
+                Route::get('/delete/{id}', [ReadInitialController::class, 'delete'])->name('readInitialAdminDelete');
+            });
         });
         Route::prefix('airports')->middleware('permission:staff')->group(function () {
             Route::get('/', [AdminDash::class, 'showAirports']);
