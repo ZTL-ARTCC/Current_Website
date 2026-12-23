@@ -229,6 +229,8 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
                 Route::get('/deactivate/{id}', [ReadInitialController::class, 'deactivate'])->name('readInitialAdminDeactivate');
                 Route::get('/show/{id}', [ReadInitialController::class, 'show'])->name('readInitialAdminShow');
                 Route::get('/hide/{id}', [ReadInitialController::class, 'hide'])->name('readInitialAdminHide');
+                Route::get('create', [ReadInitialController::class, 'viewCreate'])->name('readInitialAdminViewCreate');
+                Route::post('create', [ReadInitialController::class, 'saveCreate'])->name('readInitialAdminCreate');
             });
         });
         Route::prefix('airports')->middleware('permission:staff')->group(function () {

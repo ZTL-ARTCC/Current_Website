@@ -18,6 +18,12 @@ class ReadAndInitialDoc extends Model {
         'INSTRUCTORS_ONLY' => 'instructors'
     ];
 
+    public static $FormGroup = [
+        'all_users' => 'All Users',
+        'training_staff' => 'Training Staff',
+        'instructors' => 'Instructors'
+    ];
+
     public static function getControllerGroups(User $controller): array {
         $groups = [ReadAndInitialDoc::$Group['ALL_USERS']];
 
