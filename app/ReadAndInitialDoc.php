@@ -50,6 +50,10 @@ class ReadAndInitialDoc extends Model {
             })->whereIn('group', $user_groups)->where('is_active', true)->where('controller_id', null)->count();
     }
 
+    public function publisher(): HasOne {
+        return $this->hasOne(User::class, 'id', 'staff_id');
+    }
+
     public function associatedFile(): HasOne {
         return $this->hasOne(File::class, 'id', 'file_id');
     }
@@ -70,13 +74,7 @@ class ReadAndInitialDoc extends Model {
     }
 
     public function getPublishedByNameAttribute() {
-        $staff = User::find($this->staff_id);
-        
-        if (is_null($staff)) {
-            return $this->staff_id;
-        }
-
-        return $staff->full_name;
+        return $this->publisher->full_name;
     }
 
     public function getGroupNameAttribute() {
