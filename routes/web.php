@@ -229,8 +229,11 @@ Route::prefix('dashboard')->middleware('auth:web')->group(function () {
                 Route::get('/deactivate/{id}', [ReadInitialController::class, 'deactivate'])->name('readInitialAdminDeactivate');
                 Route::get('/show/{id}', [ReadInitialController::class, 'show'])->name('readInitialAdminShow');
                 Route::get('/hide/{id}', [ReadInitialController::class, 'hide'])->name('readInitialAdminHide');
-                Route::get('create', [ReadInitialController::class, 'viewCreate'])->name('readInitialAdminViewCreate');
-                Route::post('create', [ReadInitialController::class, 'saveCreate'])->name('readInitialAdminCreate');
+                Route::get('/create', [ReadInitialController::class, 'viewCreate'])->name('readInitialAdminViewCreate');
+                Route::post('/create', [ReadInitialController::class, 'saveCreate'])->name('readInitialAdminCreate');
+                Route::get('/edit/{id}', [ReadInitialController::class, 'viewEdit'])->name('readInitialAdminViewEdit');
+                Route::post('/edit/{id}', [ReadInitialController::class, 'saveEdit'])->name('readInitialAdminEdit');
+                Route::get('/delete/{id}', [ReadInitialController::class, 'delete'])->name('readInitialAdminDelete');
             });
         });
         Route::prefix('airports')->middleware('permission:staff')->group(function () {

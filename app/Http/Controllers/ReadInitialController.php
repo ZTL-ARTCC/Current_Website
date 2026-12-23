@@ -62,12 +62,69 @@ class ReadInitialController extends Controller {
         return redirect('/dashboard/admin/files/readinitial')->with('success', 'Read and Initial Notice created successfully.');
     }
     
-    public function viewEdit() {
+    public function viewEdit($id) {
+        $read_initial = ReadAndInitialDoc::find($id);
+
+        if (is_null($read_initial)) {
+            return redirect()->back()->with('error', 'That Read & Initial Notice does not exist.');
+        }
         
+        $files = File::where('row_separator', 0)->get(['id', 'name']);
+        $file_array = $files->reduce(function ($file_array_carry, $file) {
+            $file_array_carry[$file->id] = $file->name;
+            return $file_array_carry;
+        }, [null => 'None']);
+
+        return view('dashboard.admin.read_initial.edit')->with('read_initial', $read_initial)->with('files', $file_array);
     }
 
-    public function saveEdit() {
-        
+    public function saveEdit($id, Request $request) {
+        $validator = $request->validate([
+            'title' => 'required',
+            'memo' => 'required',
+        ]);
+
+        $read_initial = ReadAndInitialDoc::find($id);
+
+        if (is_null($read_initial)) {
+            return redirect()->back()->with('error', 'That Read & Initial Notice does not exist.');
+        }
+
+        $read_initial->title = $request->title;
+        $read_initial->staff_id = Auth::id();
+        $read_initial->file_id = $request->file_id;
+        $read_initial->memo = $request->memo;
+        $read_initial->group = $request->group;
+        $read_initial->save();
+
+        $is_shown = ! is_null($request->is_shown);
+        $is_active = $is_shown && ! is_null($request->is_active);
+
+        if ($is_shown && ! $read_initial->is_shown) {
+            $read_initial->show();
+        } elseif (! $is_shown && $read_initial->is_shown) {
+            $read_initial->hide();
+        }
+
+        if ($is_active && ! $read_initial->is_active) {
+            $read_initial->activate();
+        } elseif (! $is_active && $read_initial->is_active) {
+            $read_initial->deactivate();
+        }
+
+        return redirect('/dashboard/admin/files/readinitial')->with('success', 'Read and Initial Notice created successfully.');
+    }
+
+    public function delete($id) {
+        $read_initial = ReadAndInitialDoc::find($id);
+
+        if (is_null($read_initial)) {
+            return redirect()->back()->with('error', 'That Read & Initial Notice does not exist.');
+        }
+
+        $read_initial->delete();
+
+        return redirect()->back()->with('success', 'That Read & Initial Notice was successfully deleted.');
     }
 
     public function activate($id) {

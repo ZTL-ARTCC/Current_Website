@@ -44,8 +44,9 @@ Read & Initial Admin
                                 <a href="/dashboard/admin/files/readinitial/show/{{ $doc->id }}" class="btn btn-success" title="Show" data-bs-toggle="tooltip"><i class="fa-solid fa-eye"></i></a>
                                 <button class="btn btn-success disabled"><i class="fa-solid fa-check"></i></button>
                             @endif
-                            <a href="/dashboard/admin/files/readinitial/edit/{{ $doc->id }}" class="btn btn-primary" title="Edit" data-bs-toggle="tooltip"><i class="fa-solid fa-pencil"></i></a>
                             <a href="/dashboard/admin/files/readinitial/initials/{{ $doc->id }}" class="btn btn-warning" title="View Initials" data-bs-toggle="tooltip"><i class="fa-solid fa-signature"></i></a>
+                            <a href="/dashboard/admin/files/readinitial/edit/{{ $doc->id }}" class="btn btn-primary" title="Edit" data-bs-toggle="tooltip"><i class="fa-solid fa-pencil"></i></a>
+                            <a href="/dashboard/admin/files/readinitial/delete/{{ $doc->id }}" class="btn btn-danger" title="Delete" data-bs-toggle="tooltip"><i class="fa-solid fa-times"></i></a>
                         </div>
                     </td>
                 </tr>
