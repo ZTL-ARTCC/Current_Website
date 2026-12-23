@@ -40,11 +40,14 @@ class ReadAndInitialDoc extends Model {
     }
 
     public static function getControllerActionNeededCount(): int {
+        $controller = Auth::user();
+        $user_groups = ReadAndInitialDoc::getControllerGroups($controller);
+
         return DB::table('read_and_initial_docs')
-            ->leftJoin('read_and_initial_initials', function (JoinClause $join) {
+            ->leftJoin('read_and_initial_initials', function (JoinClause $join) use ($controller) {
                 $join->on('read_and_initial_docs.id', '=', 'read_and_initial_initials.read_and_initial_doc_id')
-                    ->where('read_and_initial_initials.controller_id', '=', Auth::id());
-            })->where('controller_id', null)->count();
+                    ->where('read_and_initial_initials.controller_id', '=', $controller->id);
+            })->whereIn('group', $user_groups)->where('is_active', true)->where('controller_id', null)->count();
     }
 
     public function associatedFile(): HasOne {
