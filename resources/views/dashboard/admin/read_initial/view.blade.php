@@ -16,7 +16,7 @@
             @else
                 <h6 class="card-subtitle mb-2 text-muted float-end">{{ $doc->formatted_date }} - {{ $doc->associatedFile->name }}</h6>
             @endif
-            <p class="card-text">{{ $doc->memo }}</p>
+            <p class="card-text">{!! $doc->memo !!}<p>
         </div>
     </div>
     <table class="table table-bordered">

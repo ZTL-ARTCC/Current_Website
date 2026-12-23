@@ -59,7 +59,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>{{ $doc->memo }}</p>
+                        <p>{!! $doc->memo !!}</p>
                     </div>
                     <div class="modal-footer">
                         {{ html()->text('initials', null)->placeholder(Auth::user()->initials)->class(['form-control w-25'])->disabled() }}
@@ -88,7 +88,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>{{ $doc->memo }}</p>
+                        <p>{!! $doc->memo !!}</p>
                     </div>
                     <div class="modal-footer">
                         <button class="btn btn-danger" data-bs-dismiss="modal">Close</button>
