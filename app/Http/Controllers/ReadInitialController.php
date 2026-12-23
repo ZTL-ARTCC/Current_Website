@@ -57,6 +57,8 @@ class ReadInitialController extends Controller {
         $read_initial->group = $request->group;
         $read_initial->save();
 
+        $read_initial->emailNotify();
+
         return redirect('/dashboard/admin/files/readinitial')->with('success', 'Read and Initial Notice created successfully.');
     }
     

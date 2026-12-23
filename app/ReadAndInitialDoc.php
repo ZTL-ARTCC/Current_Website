@@ -2,12 +2,14 @@
 
 namespace App;
 
+use App\Mail\ReadAndInitial;
 use Auth;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Query\JoinClause;
+use Mail;
 
 class ReadAndInitialDoc extends Model {
     protected $table = 'read_and_initial_docs';
@@ -39,8 +41,11 @@ class ReadAndInitialDoc extends Model {
         return $groups;
     }
 
-    public static function getControllerActionNeededCount(): int {
-        $controller = Auth::user();
+    public static function getControllerActionNeededCount(?User $controller = null): int {
+        if (is_null($controller)) {
+            $controller = Auth::user();
+        }
+
         $user_groups = ReadAndInitialDoc::getControllerGroups($controller);
 
         return DB::table('read_and_initial_docs')
@@ -91,6 +96,34 @@ class ReadAndInitialDoc extends Model {
         }
     }
 
+    public function getAffectedUsersAttribute() {
+        $all_users = User::where('status', 1)->where('opt', 1)->get();
+
+        if ($this->group == $this::$Group['TRAINING_STAFF']) {
+            return $all_users->filter(function ($controller) {
+                return $controller->hasRole('ins') || $controller->hasRole('mtr');
+            });
+        }
+
+        if ($this->group == $this::$Group['INSTRUCTORS_ONLY']) {
+            return $all_users->filter(function ($controller) {
+                return $controller->hasRole('ins');
+            });
+        }
+
+        return $all_users;
+    }
+
+    public function emailNotify() {
+        if ($this->is_active) {
+            $controllers_to_email = $this->affected_users;
+            foreach ($controllers_to_email as $controller) {
+                Mail::to($controller->email)->send(new ReadAndInitial($controller, $this));
+            }
+        }
+
+    }
+
     public function show() {
         $this->is_shown = true;
         $this->save();
@@ -106,6 +139,8 @@ class ReadAndInitialDoc extends Model {
         if ($this->is_shown) {
             $this->is_active = true;
             $this->save();
+
+            $this->emailNotify();
         }
     }
 
